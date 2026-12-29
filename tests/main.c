@@ -1,3 +1,4 @@
+#include <limits.h>
 #include <stdio.h>
 #include "../main.h"
 
@@ -24,6 +25,15 @@ int main(void)
 	printf("len %d %d\n", a, b);
 	a = _printf("Null:[%s]\n", NULL);
 	b = printf("Null:[%s]\n", (char *)NULL);
+	printf("len %d %d\n", a, b);
+	a = _printf("Length:[%d, %i]\n", 39, 39);
+	b = printf("Length:[%d, %i]\n", 39, 39);
+	printf("len %d %d\n", a, b);
+	a = _printf("Negative:[%d]\n", -762534);
+	b = printf("Negative:[%d]\n", -762534);
+	printf("len %d %d\n", a, b);
+	a = _printf("Zero:[%d] Max:[%i] Min:[%d]\n", 0, INT_MAX, INT_MIN);
+	b = printf("Zero:[%d] Max:[%i] Min:[%d]\n", 0, INT_MAX, INT_MIN);
 	printf("len %d %d\n", a, b);
 	a = _printf("Unknown:[%r]\n");
 	b = printf("Unknown:[%r]\n");
